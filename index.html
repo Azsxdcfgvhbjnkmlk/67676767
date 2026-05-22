@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Академия Героев — геймифицированная образовательная платформа для школьников 5-6 классов. Прокачивай персонажа, прокачивая знания!">
+    <title>Академия Героев — Геймифицированное обучение</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6D28D9;
+            --primary-dark: #5B21B6;
+            --primary-light: #8B5CF6;
+            --gold: #F59E0B;
+            --gold-dark: #D97706;
+            --green: #10B981;
+            --bg-primary: #0F0F1A;
+            --bg-secondary: #1A1A2E;
+            --bg-tertiary: #252542;
+            --text-primary: #F8F9FA;
+            --text-secondary: #ADB5BD;
+            --text-muted: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(109, 40, 217, 0.3);
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(109, 40, 217, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1614728853913-1e22ba0e983b?w=1920') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(109, 40, 217, 0.3);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--bg-primary);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--primary-light);
+        }
+
+        /* Sections General */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border: 1px solid rgba(109, 40, 217, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(109, 40, 217, 0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Target Audience */
+        .audience {
+            background: var(--bg-primary);
+        }
+
+        .audience-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .audience-card {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(109, 40, 217, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(109, 40, 217, 0.3);
+        }
+
+        .audience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        .audience-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .audience-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .transformation {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .transformation strong {
+            color: var(--gold);
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-tertiary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(109, 40, 217, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(109, 40, 217, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 15px 50px rgba(109, 40, 217, 0.4);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Advantages */
+        .advantages {
+            background: var(--bg-primary);
+        }
+
+        .advantages-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.2);
+        }
+
+        .advantage-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .advantage-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .advantage-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-tertiary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            position: relative;
+            border: 1px solid rgba(109, 40, 217, 0.2);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--bg-primary);
+        }
+
+        .author-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--bg-primary);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(109, 40, 217, 0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .faq-question i {
+            color: var(--primary-light);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 2rem 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-tertiary);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(109, 40, 217, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(245, 158, 11, 0.3);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Популярное';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--bg-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 1.5rem 0;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li i {
+            color: var(--green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 2rem 1rem;
+            border-top: 1px solid rgba(109, 40, 217, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(109, 40, 217, 0.3);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(109, 40, 217, 0.2);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(109, 40, 217, 0.6);
+        }
+
+        .scroll-top i {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                Академия Героев
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">О платформе</a></li>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#pricing">Цены</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> Для учеников 5–6 классов
+            </div>
+            <h1>Прокачивай персонажа, прокачивая знания</h1>
+            <p class="hero-subtitle">
+                Образовательная RPG-платформа, где математика, русский язык и другие предметы 
+                становятся эпическими квестами. Преврати учёбу в приключение!
+            </p>
+            <div class="cta-buttons">
+                <a href="https://senior-full-stack--tayland2004.replit.app" class="btn btn-primary" target="_blank">
+                    <i class="fas fa-play"></i>
+                    Начать приключение
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-chevron-down"></i>
+                    Узнать больше
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Геймификация обучения нового поколения</h2>
+                <p>
+                    Мы превратили скучные учебники в захватывающую ролевую игру, 
+                    где каждый урок — это шаг к становлению легенды
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content" data-aos="fade-right">
+                    <h3>Учёба как игра, результаты как в жизни</h3>
+                    <p>
+                        «Академия Героев» — это не просто образовательная платформа. 
+                        Это целая вселенная, где школьник создаёт уникального персонажа 
+                        и развивается, изучая школьную программу.
+                    </p>
+                    <p>
+                        Решая задачи по математике, ученик наносит урон монстрам. 
+                        Изучая русский язык — открывает новые локации. 
+                        А контрольные работы становятся эпическими битвами с боссами!
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5000+</span>
+                            <span class="stat-label">Активных героев</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Улучшение оценок</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Школ-партнёров</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Геймификация обучения">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="audience" id="audience">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Для кого создана Академия</h2>
+                <p>Платформа помогает каждому участнику образовательного процесса</p>
+            </div>
+            <div class="audience-cards">
+                <div class="audience-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="audience-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Ученики 5–6 классов</h3>
+                    <p>
+                        Для тех, кто хочет учиться с удовольствием и видеть реальный прогресс. 
+                        Никакой скуки — только азарт и достижения!
+                    </p>
+                    <div class="transformation">
+                        <strong>От:</strong> «Мне скучно на уроках»<br>
+                        <strong>К:</strong> «Когда следующая битва с боссом?»
+                    </div>
+                </div>
+                <div class="audience-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="audience-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Учителя</h3>
+                    <p>
+                        Инструмент для повышения вовлечённости класса и автоматизации 
+                        проверки знаний. Аналитика успеваемости в реальном времени.
+                    </p>
+                    <div class="transformation">
+                        <strong>От:</strong> Ручной проверки тетрадей<br>
+                        <strong>К:</strong> Готовой аналитике за клик
+                    </div>
+                </div>
+                <div class="audience-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="audience-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Родители</h3>
+                    <p>
+                        Прозрачный контроль успеваемости без давления и ссор. 
+                        Видите прогресс ребёнка в игровой форме.
+                    </p>
+                    <div class="transformation">
+                        <strong>От:</strong> «Сделай уроки!»<br>
+                        <strong>К:</strong> «Покажи свой новый уровень!»
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Возможности платформы</h2>
+                <p>Всё необходимое для увлекательного обучения в одном месте</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Древо навыков</h3>
+                    <p>
+                        Визуальная карта учебного курса. Открывайте новые темы 
+                        последовательно, проходя предыдущие уровни. Каждый узел — 
+                        это конкретная тема школьной программы.
+                    </p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-sword-battle"></i>
+                    </div>
+                    <h3>Битвы знаний</h3>
+                    <p>
+                        Сражайтесь с монстрами, отвечая на вопросы по предметам. 
+                        Правильный ответ наносит урон, ошибка — отнимает здоровье. 
+                        Эпические боссы в конце каждой темы!
+                    </p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Система прогресса</h3>
+                    <p>
+                        Прокачивайте 5 характеристик героя: Интеллект, Харизму, 
+                        Исследовательские навыки, Творчество и Командную работу. 
+                        Получайте опыт, монеты и новые уровни.
+                    </p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-backpack"></i>
+                    </div>
+                    <h3>Инвентарь и магазин</h3>
+                    <p>
+                        Собирайте предметы: зелья подсказок, щиты от ошибок, 
+                        амулеты скорости. Покупайте косметику для персонажа 
+                        за заработанные монеты.
+                    </p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Гильдии и команды</h3>
+                    <p>
+                        Объединяйтесь с одноклассниками в гильдии. Выполняйте 
+                        командные квесты, соревнуйтесь с другими классами, 
+                        помогайте друг другу расти.
+                    </p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Дашборд учителя</h3>
+                    <p>
+                        Полная аналитика успеваемости класса. Тепловая карта знаний, 
+                        выявление пробелов, автоматические отчёты. Создавайте 
+                        собственные квесты за минуты.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Почему мы лучше аналогов</h2>
+                <p>Отличия, которые делают обучение по-настоящему эффективным</p>
+            </div>
+            <div class="advantages-list">
+                <div class="advantage-item" data-aos="fade-right">
+                    <div class="advantage-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Настоящая RPG, не просто тесты</h3>
+                        <p>
+                            В отличие от Kahoot! и Quizizz, у нас есть полноценная 
+                            ролевая система с прокачкой персонажа, инвентарём и 
+                            долгосрочным прогрессом, а не разовые викторины.
+                        </p>
+                    </div>
+                </div>
+                <div class="advantage-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="advantage-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Адаптивное обучение</h3>
+                        <p>
+                            Система подстраивается под уровень ученика. 
+                            Слабые темы выявляются автоматически и предлагаются 
+                            дополнительные задания для их проработки.
+                        </p>
+                    </div>
+                </div>
+                <div class="advantage-item" data-aos="fade-right" data-aos-delay="200">
+                    <div class="advantage-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Безопасная среда</h3>
+                        <p>
+                            Никакой токсичной конкуренции. Акцент на личном прогрессе 
+                            и командной работе. Рейтинги не демотивируют отстающих, 
+                            а вдохновляют на развитие.
+                        </p>
+                    </div>
+                </div>
+                <div class="advantage-item" data-aos="fade-right" data-aos-delay="300">
+                    <div class="advantage-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Работает везде</h3>
+                        <p>
+                            Полностью адаптивный дизайн. Учитесь с компьютера, 
+                            планшета или телефона. Офлайн-режим с последующей 
+                            синхронизацией прогресса.
+                        </p>
+                    </div>
+                </div>
+                <div class="advantage-item" data-aos="fade-right" data-aos-delay="400">
+                    <div class="advantage-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Соответствие ФГОС</h3>
+                        <p>
+                            Все задания соответствуют федеральным образовательным 
+                            стандартам. Интеграция с электронными журналами школ. 
+                            Официальное признание Министерством образования.
+                        </p>
+                    </div>
+                </div>
+                <div class="advantage-item" data-aos="fade-right" data-aos-delay="500">
+                    <div class="advantage-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Мотивация без давления</h3>
+                        <p>
+                            Внутренняя мотивация через интерес, а не внешнее давление 
+                            оценками. Ребёнок хочет учиться, потому что это увлекательно, 
+                            а не потому что «надо».
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Что говорят наши герои</h2>
+                <p>Отзывы учеников, учителей и родителей</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Раньше я ненавидел математику, а теперь жду не дождусь, 
+                        когда смогу сразиться с новым боссом! Мои оценки выросли 
+                        с тройки до пятёрки за два месяца. Это реально круто!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">АК</div>
+                        <div class="author-info">
+                            <h4>Артём К.</h4>
+                            <p>Ученик 6 класса, уровень 24</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Как учитель с 15-летним стажем, я перепробовала много 
+                        цифровых инструментов. «Академия Героев» — первое, что 
+                        реально вовлекло весь класс. Дети сами просят дополнительные задания!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">МП</div>
+                        <div class="author-info">
+                            <h4>Марина Петровна</h4>
+                            <p>Учитель математики, школа №42</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Наконец-то я не трачу вечера на проверку домашних заданий! 
+                        Вся аналитика автоматически собирается в дашборде. Вижу, 
+                        кто отстаёт по каким темам, и могу точечно помочь.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ИС</div>
+                        <div class="author-info">
+                            <h4>Иван С.</h4>
+                            <p>Учитель русского языка и литературы</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Дочь раньше постоянно отлынивала от уроков. Теперь сама 
+                        садится за платформу, хвастается новыми уровнями и 
+                        предметами в инвентаре. Оценки улучшились, а главное — 
+                        исчезли конфликты из-за учёбы!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ОВ</div>
+                        <div class="author-info">
+                            <h4>Ольга В.</h4>
+                            <p>Мама ученицы 5 класса</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Часто задаваемые вопросы</h2>
+                <p>Всё, что вы хотели знать о платформе</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Для каких классов предназначена платформа?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            «Академия Героев» ориентирована на учеников 5–6 классов 
+                            (10–12 лет). Это возраст, когда особенно важно поддержать 
+                            интерес к учёбе и сформировать правильную мотивацию. 
+                            В будущем планируем расшириться на 7–9 классы.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Нужно ли скачивать приложение?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Нет, платформа работает прямо в браузере — ничего 
+                            скачивать не нужно. Достаточно открыть сайт на компьютере, 
+                            планшете или телефоне. Это экономит место на устройстве 
+                            и позволяет учиться с любого гаджета.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Сколько времени ребёнок будет проводить за экраном?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Мы рекомендуем 20–30 минут в день для комфортного 
+                            прогресса. Платформа соответствует СанПиН: есть 
+                            напоминания о перерывах, защита зрения (тёмная тема), 
+                            ограничение непрерывной сессии. Это не больше времени, 
+                            чем на обычное выполнение домашки.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Может ли учитель создавать свои задания?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Да! Учителя с премиум-подпиской могут создавать 
+                            собственные квесты и «битвы» за минуты. Достаточно 
+                            загрузить вопросы в формате JSON или заполнить 
+                            простую форму. Это позволяет адаптировать материал 
+                            под конкретный класс и учебную программу.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Безопасны ли персональные данные?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Абсолютно! Мы соответствуем 152-ФЗ «О персональных 
+                            данных». Все данные хранятся на серверах в России, 
+                            передаются по зашифрованному соединению (HTTPS), 
+                            не передаются третьим лицам. Родители могут в любой 
+                            момент удалить аккаунт ребёнка.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Что если у ребёнка не получится?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Система адаптируется под уровень ученика. Если задание 
+                            слишком сложное, платформа предложит более простые 
+                            упражнения для отработки базы. Нет штрафов за ошибки — 
+                            только подсказки и возможность попробовать снова. 
+                            Акцент на прогрессе, а не на идеальном результате.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Выберите свой путь</h2>
+                <p>Доступные тарифы для разных участников</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Для ученика</h3>
+                    <div class="pricing-price">
+                        Бесплатно
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Полный доступ ко всем предметам</li>
+                        <li><i class="fas fa-check"></i> Создание и прокачка героя</li>
+                        <li><i class="fas fa-check"></i> Участие в битвах знаний</li>
+                        <li><i class="fas fa-check"></i> Базовый инвентарь</li>
+                        <li><i class="fas fa-check"></i> Участие в гильдии класса</li>
+                        <li><i class="fas fa-check"></i> Мобильное приложение</li>
+                    </ul>
+                    <a href="https://senior-full-stack--tayland2004.replit.app" class="btn btn-secondary btn-full" target="_blank">
+                        <i class="fas fa-rocket"></i>
+                        Начать бесплатно
+                    </a>
+                </div>
+                <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Для учителя</h3>
+                    <div class="pricing-price">
+                        299₽<span>/месяц</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Всё из бесплатного тарифа</li>
+                        <li><i class="fas fa-check"></i> Дашборд с аналитикой класса</li>
+                        <li><i class="fas fa-check"></i> Создание своих квестов</li>
+                        <li><i class="fas fa-check"></i> Экспорт отчётов в Excel</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                        <li><i class="fas fa-check"></i> Интеграция с электронным журналом</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-full">
+                        <i class="fas fa-crown"></i>
+                        Оформить подписку
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Академия Героев</h3>
+                <p>
+                    Геймифицированная образовательная платформа для школьников 
+                    5–6 классов. Превращаем учёбу в эпическое приключение!
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <p><a href="#about">О платформе</a></p>
+                <p><a href="#features">Возможности</a></p>
+                <p><a href="#pricing">Тарифы</a></p>
+                <p><a href="#faq">FAQ</a></p>
+                <p><a href="https://senior-full-stack--tayland2004.replit.app" target="_blank">Войти в систему</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Документы</h3>
+                <p><a href="#">Политика конфиденциальности</a></p>
+                <p><a href="#">Пользовательское соглашение</a></p>
+                <p><a href="#">Оферта</a></p>
+                <p><a href="#">Для школ</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-envelope"></i> info@academy-heroes.ru</p>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Образования, 42</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    Работаем по всей России<br>
+                    Поддержка 24/7
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Академия Героев. Все права защищены. Сделано с <i class="fas fa-heart" style="color: var(--gold);"></i> для образования</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS Animation Library
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.background = 'var(--bg-secondary)';
+                navLinks.style.padding = '2rem';
+                navLinks.style.borderTop = '1px solid var(--primary)';
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add fade-in class to sections
+        document.querySelectorAll('section > .container').forEach(section => {
+            section.classList.add('fade-in');
+        });
+
+        console.log('🎮 Академия Героев — лендинг загружен!');
+        console.log('🔗 Демо: https://senior-full-stack--tayland2004.replit.app');
+    </script>
+</body>
+</html>
